@@ -1,0 +1,32 @@
+{
+  "cleansing_audit": {
+    "raw_row_count": 9696,
+    "duplicates_removed": 145,
+    "clean_row_count": 9551,
+    "low_signal_columns_purged": [
+      "Switch_to_order_menu",
+      "Rating_color",
+      "Address_Raw"
+    ],
+    "city_names_corrected": 80,
+    "countries_joined": 15,
+    "sqlite_db_path": "C:\\Users\\aasim\\OneDrive\\Desktop\\Projects\\DATA\\P3\\zomato-network-analysis\\data\\zomato_warehouse.db"
+  },
+  "summary_kpis": {
+    "total_restaurants": 9551,
+    "total_countries": 15,
+    "countries_with_online_delivery": 2,
+    "india_footprint_pct": 90.67,
+    "us_footprint_pct": 4.45,
+    "india_online_delivery_pct": 28.01,
+    "uae_online_delivery_pct": 46.67,
+    "cp_total_venues": 122,
+    "cp_booking_venues": 54,
+    "cp_booking_avg_rating": 3.9,
+    "cp_non_booking_avg_rating": 3.7,
+    "top_cp_cuisine": "North Indian",
+    "elite_outlier_count": 8,
+    "elite_outlier_name": "India Restaurant",
+    "elite_outlier_id": 20747
+  }
+}

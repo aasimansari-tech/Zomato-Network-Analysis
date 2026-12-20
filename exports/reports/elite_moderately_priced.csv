@@ -1,0 +1,9 @@
+RestaurantId,Restaurants_name,City,Location,Cuisines,Average_Cost_For_Two,Rating,Votes,Has_Table_Booking,Has_Online_Delivery
+20747,India Restaurant,Kolkata,Kidderpore,"North Indian, Mughlai, Biryani",800.0,4.6,1219,Yes,Yes
+10022,Tandoor Terrace #10022,New Delhi,Connaught Place,"North Indian, Mughlai",900.0,4.5,774,Yes,Yes
+19298,The Terrace #19298,Sharjah,Sharjah District 4,"Steakhouse, Grill",239.0,4.5,389,Yes,Yes
+10042,Tandoor Corner #10042,New Delhi,Connaught Place,"North Indian, Mughlai",500.0,4.5,377,Yes,Yes
+19290,Cafe Bistro #19290,Sharjah,Sharjah District 1,"Japanese, Sushi",98.0,4.4,295,Yes,Yes
+19302,Saffron Junction #19302,Abu Dhabi,Abu Dhabi District 3,"American, Burger",152.0,4.3,1029,Yes,Yes
+19304,Curry Junction #19304,Abu Dhabi,Abu Dhabi District 5,"Contemporary, Fusion",210.0,4.3,719,Yes,Yes
+10135,Copper Terrace #10135,New Delhi,Rajouri Garden,"Biryani, North Indian",500.0,4.2,194,Yes,Yes
