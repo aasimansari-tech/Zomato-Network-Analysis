@@ -45,110 +45,216 @@ def inject_custom_css() -> None:
     st.markdown(
         """
         <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+        :root {
+            --bg: #FAFAFA;
+            --bg-elevated: #FFFFFF;
+            --surface-inset: #F5F5F7;
+            --text: #0A0A0A;
+            --text-secondary: #6B6B70;
+            --border: #E7E7EA;
+            --accent: #E23744;
+            --ink: #111111;
+            --ease: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        html, body, [class*="css"] {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
         .stApp {
-            background-color: #F8FAFC;
-            color: #0F172A;
+            background-color: var(--bg);
+            background-image: radial-gradient(#E4E4E7 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text);
         }
+
         [data-testid="stSidebar"] {
-            background-color: #FFFFFF;
-            border-right: 1px solid #E2E8F0;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: saturate(180%) blur(18px);
+            border-right: 1px solid var(--border);
         }
+
         .main .block-container {
-            padding-top: 1.4rem;
+            padding-top: 1.25rem;
             padding-bottom: 2.5rem;
             max-width: 1400px;
         }
+
+        /* Dual-Capsule Floating Header (HorizonX + FreeFrontend pattern) */
+        .top-nav-shell {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.55rem 1.15rem;
+            margin-bottom: 1.15rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.16);
+        }
+        .nav-capsules {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--surface-inset);
+            border: 1px solid var(--border);
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+        }
+        .nav-pill-dark {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: var(--ink);
+            padding: 0.28rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        /* Editorial Bento Hero */
         .hero-banner {
-            background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F5 65%, #FFE4E6 100%);
-            border: 1px solid #FECDD3;
-            border-left: 5px solid #E23744;
-            border-radius: 16px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 1.35rem;
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F8FA 60%, #FFF1F2 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.55rem 2rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         }
         .hero-badge {
             display: inline-block;
-            background: #FFE4E6;
-            color: #BE123C;
-            border: 1px solid #FDA4AF;
-            padding: 0.2rem 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: #F5F5F7;
+            color: #E23744;
+            border: 1px solid #E7E7EA;
+            padding: 0.22rem 0.75rem;
             border-radius: 999px;
-            font-size: 0.73rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             margin-bottom: 0.55rem;
         }
         .hero-title {
-            font-size: 1.95rem;
+            font-size: 2.05rem;
             font-weight: 800;
-            color: #0F172A;
+            letter-spacing: -0.035em;
+            color: var(--ink);
             margin: 0.1rem 0 0.35rem 0;
-            line-height: 1.2;
+            line-height: 1.12;
         }
         .hero-subtitle {
             font-size: 0.96rem;
-            color: #475569;
+            color: var(--text-secondary);
             margin: 0;
             max-width: 820px;
+            line-height: 1.5;
         }
+
+        /* Bento KPI Cards with Swiss Tabular Numerals & Monospace Index */
         .kpi-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
             padding: 1.05rem 1.2rem;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
         }
         .kpi-card:hover {
             transform: translateY(-2px);
-            border-color: #FDA4AF;
-            box-shadow: 0 8px 20px rgba(226, 55, 68, 0.08);
+            border-color: #D1D5DB;
+            box-shadow: 0 10px 24px rgba(17, 17, 17, 0.06);
+        }
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
         }
         .kpi-label {
-            font-size: 0.74rem;
-            color: #64748B;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.69rem;
+            color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            font-weight: 700;
+            font-weight: 600;
+        }
+        .kpi-index {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: #9CA3AF;
+            background: var(--surface-inset);
+            padding: 0.1rem 0.42rem;
+            border-radius: 6px;
         }
         .kpi-value {
             font-size: 1.8rem;
             font-weight: 800;
-            color: #0F172A;
-            margin: 0.25rem 0 0.15rem 0;
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink);
+            margin: 0.2rem 0 0.2rem 0;
         }
         .kpi-delta {
-            font-size: 0.78rem;
-            color: #059669;
+            font-size: 0.77rem;
+            color: #16A34A;
             font-weight: 600;
         }
+
         .outlier-card {
             background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
             border: 1px solid #A7F3D0;
-            border-left: 5px solid #059669;
-            border-radius: 14px;
+            border-left: 4px solid #16A34A;
+            border-radius: 16px;
             padding: 1.2rem 1.45rem;
             margin-bottom: 1rem;
-            box-shadow: 0 2px 10px rgba(5, 150, 105, 0.06);
         }
+
+        /* Stark Minimalist Active Pill Tabs */
         .stTabs [data-baseweb="tab-list"] {
             gap: 6px;
             background-color: #FFFFFF;
             padding: 6px;
-            border-radius: 12px;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
         }
         .stTabs [data-baseweb="tab"] {
-            border-radius: 8px;
-            padding: 8px 14px;
+            border-radius: 999px;
+            padding: 7px 16px;
             font-weight: 600;
-            color: #475569;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            transition: all 0.18s var(--ease);
         }
         .stTabs [aria-selected="true"] {
-            background-color: #E23744 !important;
+            background-color: var(--ink) !important;
             color: #FFFFFF !important;
         }
         </style>
@@ -172,13 +278,16 @@ def load_dashboard_data():
     return df, insights, summary
 
 
-def render_kpi_card(label: str, value: str, delta: str) -> None:
+def render_kpi_card(label: str, value: str, delta: str, index: str = "01") -> None:
     st.markdown(
         f"""
         <div class="kpi-card">
-            <div class="kpi-label">{label}</div>
+            <div class="kpi-top">
+                <div class="kpi-label">{label}</div>
+                <div class="kpi-index">{index}</div>
+            </div>
             <div class="kpi-value">{value}</div>
-            <div class="kpi-delta">{delta}</div>
+            <div class="kpi-delta">● {delta}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -274,11 +383,23 @@ def main() -> None:
     if delivery_filter != "All":
         fdf = fdf[fdf["Has_Online_Delivery"] == delivery_filter]
 
-    # Hero Banner
+    # Floating Frosted-Glass Top Bar + Editorial Hero Banner
     st.markdown(
-        """
+        f"""
+        <div class="top-nav-shell">
+            <div class="nav-brand">
+                <span class="nav-dot"></span>
+                <span>Zomato Network Studio</span>
+            </div>
+            <div class="nav-capsules">
+                <span class="nav-pill">{kpis['total_restaurants']:,} VENUES</span>
+                <span class="nav-pill">{kpis['total_countries']} MARKETS</span>
+                <span class="nav-pill">ACTIVE FILTER: {len(fdf):,}</span>
+                <span class="nav-pill-dark">SQL SERVER · SQLITE</span>
+            </div>
+        </div>
         <div class="hero-banner">
-            <div class="hero-badge">SQL Server & Relational Analytics Pipeline</div>
+            <div class="hero-badge">// SQL SERVER & RELATIONAL ANALYTICS PIPELINE</div>
             <div class="hero-title">Zomato Restaurant Network Analysis</div>
             <p class="hero-subtitle">
                 Advanced data exploration, schema cleansing, geo-normalization, and operational profiling
@@ -292,15 +413,15 @@ def main() -> None:
     # Top KPI Strip
     c1, c2, c3, c4, c5 = st.columns(5)
     with c1:
-        render_kpi_card("Clean Restaurants", f"{kpis['total_restaurants']:,}", f"-{audit['duplicates_removed']} duplicates purged")
+        render_kpi_card("Clean Restaurants", f"{kpis['total_restaurants']:,}", f"-{audit['duplicates_removed']} duplicates purged", "01")
     with c2:
-        render_kpi_card("India Footprint", f"{kpis['india_footprint_pct']:.2f}%", f"US: {kpis['us_footprint_pct']:.2f}% (#2)")
+        render_kpi_card("India Footprint", f"{kpis['india_footprint_pct']:.2f}%", f"US: {kpis['us_footprint_pct']:.2f}% (#2)", "02")
     with c3:
-        render_kpi_card("Online Delivery Markets", f"{kpis['countries_with_online_delivery']} / {kpis['total_countries']}", f"India {kpis['india_online_delivery_pct']:.2f}% | UAE {kpis['uae_online_delivery_pct']:.2f}%")
+        render_kpi_card("Online Delivery", f"{kpis['countries_with_online_delivery']} / {kpis['total_countries']}", f"IN {kpis['india_online_delivery_pct']:.2f}% | UAE {kpis['uae_online_delivery_pct']:.2f}%", "03")
     with c4:
-        render_kpi_card("Connaught Place", f"{kpis['cp_total_venues']} Venues", f"Booking Premium: {kpis['cp_booking_avg_rating']:.1f} vs {kpis['cp_non_booking_avg_rating']:.1f}")
+        render_kpi_card("Connaught Place", f"{kpis['cp_total_venues']} Venues", f"Booking: {kpis['cp_booking_avg_rating']:.1f} vs {kpis['cp_non_booking_avg_rating']:.1f}", "04")
     with c5:
-        render_kpi_card("Elite Outlier", f"ID {kpis['elite_outlier_id']}", f"{kpis['elite_outlier_name']} (Kolkata)")
+        render_kpi_card("Elite Outlier", f"ID {kpis['elite_outlier_id']}", f"{kpis['elite_outlier_name']} (Kolkata)", "05")
 
     st.write("")
 
