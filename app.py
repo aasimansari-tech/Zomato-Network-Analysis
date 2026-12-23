@@ -399,7 +399,7 @@ def main() -> None:
             </div>
         </div>
         <div class="hero-banner">
-            <div class="hero-badge">// SQL SERVER & RELATIONAL ANALYTICS PIPELINE</div>
+            <div class="hero-badge">SQL SERVER & RELATIONAL ANALYTICS PIPELINE</div>
             <div class="hero-title">Zomato Restaurant Network Analysis</div>
             <p class="hero-subtitle">
                 Advanced data exploration, schema cleansing, geo-normalization, and operational profiling
@@ -494,6 +494,44 @@ def main() -> None:
                 margin=dict(l=10, r=20, t=50, b=30),
             )
             st.plotly_chart(fig_deliv, width="stretch")
+
+        st.subheader("Interactive 15-Country Network Map")
+        iso_map = {
+            "India": "IND",
+            "United States": "USA",
+            "United Kingdom": "GBR",
+            "Brazil": "BRA",
+            "South Africa": "ZAF",
+            "UAE": "ARE",
+            "New Zealand": "NZL",
+            "Turkey": "TUR",
+            "Australia": "AUS",
+            "Philippines": "PHL",
+            "Indonesia": "IDN",
+            "Singapore": "SGP",
+            "Qatar": "QAT",
+            "Sri Lanka": "LKA",
+            "Canada": "CAN",
+        }
+        map_df = gf.copy()
+        map_df["ISO3"] = map_df["Country_Name"].map(iso_map)
+        fig_map = px.choropleth(
+            map_df,
+            locations="ISO3",
+            color="Online_Delivery_Pct",
+            hover_name="Country_Name",
+            hover_data={"Restaurant_Count": ":,", "Footprint_Pct": ":.2f", "Online_Delivery_Pct": ":.2f", "ISO3": False},
+            color_continuous_scale=["#E2E8F0", "#FCA5A5", ZOMATO_RED],
+            title="Global Market Footprint & Online Delivery Penetration (%)",
+        )
+        fig_map.update_layout(
+            template="plotly_white",
+            paper_bgcolor="#FFFFFF",
+            geo=dict(showframe=False, showcoastlines=True, coastlinecolor="#CBD5E1", projection_type="natural earth"),
+            height=400,
+            margin=dict(l=0, r=0, t=45, b=0),
+        )
+        st.plotly_chart(fig_map, width="stretch")
 
         st.subheader("15-Country Network Breakdown")
         st.dataframe(insights.global_footprint, width="stretch", hide_index=True)
@@ -681,6 +719,27 @@ ORDER BY Restaurant_Count DESC;""",
             except Exception as exc:
                 st.error(f"Query failed: {exc}")
 
+        st.subheader("Analytical Windowing: Rolling Count Across Micro-Markets")
+        rolling_df = insights.rolling_counts_sample.copy()
+        fig_rolling = px.line(
+            rolling_df,
+            x="RestaurantId",
+            y="Rolling_Count",
+            color="Location",
+            hover_name="Restaurants_name",
+            hover_data=["City", "Rating"],
+            color_discrete_sequence=[ZOMATO_RED, BLUE_ACCENT, GOLD_ACCENT, EMERALD_ACCENT],
+            title="COUNT(RestaurantId) OVER (PARTITION BY Location ORDER BY RestaurantId)",
+        )
+        fig_rolling.update_layout(
+            template="plotly_white",
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+            height=360,
+            yaxis_title="Cumulative Rolling Count",
+        )
+        st.plotly_chart(fig_rolling, width="stretch")
+
         with st.expander("View Production T-SQL (SQL Server) Scripts"):
             for sql_file in sorted(SQL_DIR.glob("*.sql")):
                 st.markdown(f"**`sql/{sql_file.name}`**")
@@ -701,6 +760,18 @@ ORDER BY Restaurant_Count DESC;""",
             render_kpi_card("Columns Purged", f"{len(audit['low_signal_columns_purged'])}", ", ".join(audit["low_signal_columns_purged"]))
 
         st.write("")
+        st.markdown("### Before & After Cleansing Examples")
+        audit_examples = pd.DataFrame(
+            [
+                {"Stage": "City Normalization", "Before (Raw)": "New Dehli / New Dlehi", "After (Cleaned)": "New Delhi", "Impact": "Prevents GROUP BY fragmentation"},
+                {"Stage": "City Normalization", "Before (Raw)": "Kolkatta / Calcutta", "After (Cleaned)": "Kolkata", "Impact": "Unifies Kolkata outlier metrics"},
+                {"Stage": "City Normalization", "Before (Raw)": "Gurugram / Banglore", "After (Cleaned)": "Gurgaon / Bangalore", "Impact": "Standardizes NCR & South hubs"},
+                {"Stage": "Primary Key Deduplication", "Before (Raw)": "9,696 rows (145 duplicate IDs)", "After (Cleaned)": "9,551 unique RestaurantId rows", "Impact": "Enforces PK_Zomato_Restaurant"},
+                {"Stage": "Low-Signal Column Purge", "Before (Raw)": "Switch_to_order_menu, Rating_color, Address_Raw", "After (Cleaned)": "Dropped from warehouse", "Impact": "Reduces memory & scan overhead"},
+            ]
+        )
+        st.dataframe(audit_examples, width="stretch", hide_index=True)
+
         st.markdown("### Relational Schema & Preprocessing Pipeline")
         st.markdown(
             """
